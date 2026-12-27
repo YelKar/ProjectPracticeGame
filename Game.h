@@ -29,7 +29,7 @@ class Game {
     GameState gameState = GameState::MENU;
 
 //    sf::RenderWindow window{sf::VideoMode(1900, 1000), "qwerty", sf::Style::Default};
-    sf::RenderWindow window{sf::VideoMode::getDesktopMode(), "qwerty", sf::Style::Fullscreen};
+    sf::RenderWindow window{sf::VideoMode::getDesktopMode(), "qwerty"};
     sf::View camera;
     PlayField playField;
     Bonuses bonuses;
@@ -161,7 +161,7 @@ public:
                 playField.draw(window);
                 window.draw(gameOverScreen.getShape());
                 shortcutRender.Render(shortcuts[GameState::GAME_END]);
-                shortcutRender.updatePosition((sf::Vector2f) window.getSize(), camera.getCenter());
+                shortcutRender.updatePosition(static_cast<sf::Vector2f>(window.getSize()), camera.getCenter());
                 window.draw(shortcutRender);
                 break;
             case GameState::MENU:
@@ -200,7 +200,7 @@ public:
     }
 
     void handleEvents() {
-        sf::Event event{};
+        sf::Event event;
         while (window.pollEvent(event)) {
             switch (gameState) {
                 case GameState::MENU:
@@ -269,6 +269,13 @@ public:
         window.draw(inventory);
 
         window.draw(platform);
+        if (platform.hasTargets()) {
+            std::cout << "INDICAROR" << std::endl;
+            sf::CircleShape pl(20, 10);
+            pl.setFillColor(sf::Color::Red);
+            pl.setPosition(20 + camera.getCenter().x - static_cast<float>(window.getSize().x) / 2, 20 + camera.getCenter().y - static_cast<float>(window.getSize().y) / 2);
+            window.draw(pl);
+        }
 
         window.draw(shortcutRender);
         window.setView(camera);

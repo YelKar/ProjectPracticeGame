@@ -12,9 +12,9 @@ class Sounds {
     std::map<std::string, std::shared_ptr<sf::SoundBuffer>> sounds{};
     sf::Sound sound;
 public:
-    const std::string KEY = "assets/key.ogg";
-    const std::string CLICK = "assets/click.ogg";
-    const std::string TAKE = "assets/take.ogg";
+    const std::string KEY = "assets/key.mp3";
+    const std::string CLICK = "assets/click.mp3";
+    const std::string TAKE = "assets/key.mp3";
 
     Sounds() {
         add(KEY);

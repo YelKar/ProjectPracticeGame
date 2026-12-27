@@ -3,9 +3,6 @@ project(ProjectPracticeGame)
 
 set(CMAKE_CXX_STANDARD 20)
 
-set(CLING_ROOT "/home/yel/Programming/Cling/cling")
-include_directories(${CLING_ROOT}/include)
-link_directories(${CLING_ROOT}/lib)
 
 add_executable(ProjectPracticeGame main.cpp
         PlayField.h
@@ -28,4 +25,4 @@ add_executable(ProjectPracticeGame main.cpp
         Shortcuts.h
 )
 
-target_link_libraries(ProjectPracticeGame sfml-graphics sfml-window sfml-system sfml-audio LLVM)
+target_link_libraries(ProjectPracticeGame sfml-graphics sfml-window sfml-system sfml-audio LLVM )

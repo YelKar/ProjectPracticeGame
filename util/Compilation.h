@@ -54,7 +54,7 @@ namespace Compilation {
             };
         }
 
-        outFile.write(&code[0], (std::streamsize) code.length());
+        outFile.write(&code[0], static_cast<std::streamsize>(code.length()));
         outFile.close();
         std::cout << "Code was saved successfully" << std::endl;
 
